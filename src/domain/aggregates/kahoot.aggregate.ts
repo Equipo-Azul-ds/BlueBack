@@ -9,4 +9,6 @@ export class Kahoot {
   kahootImage?: URL;
   authorId: string;
   slides?: Slide[];
+  fechaCreacion: Date;
+  likes: number;
 }

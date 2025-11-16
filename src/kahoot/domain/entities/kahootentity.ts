@@ -1,6 +1,6 @@
 import { User } from "src/domain/aggregates/user.aggregate";
 import { Slide } from "../entities/slide.entity";
-import { IDkahoot } from "../value-object/idKahoot";
+import { IDkahoot } from "src/kahoot/domain/value-object/IDkahoot";
 
 export class Kahoot {
   id: IDkahoot;
@@ -12,6 +12,7 @@ export class Kahoot {
   slides?: Slide[];
   fechaCreacion: Date;
   likes: number;
+  theme: string;
 
   constructor(
     id: string,
@@ -21,6 +22,7 @@ export class Kahoot {
     authorId: string,
     fechaCreacion: Date,
     likes: number = 0,
+    theme: string,
     kahootImage?: URL,
     slides: Slide[] = [],
     
@@ -35,7 +37,7 @@ export class Kahoot {
     this.slides = slides;
     this.fechaCreacion = fechaCreacion;
     this.likes = likes;
+    this.theme;
     
-
 }
 }

@@ -9,8 +9,8 @@ import {
   } from '@nestjs/common';
   
 
-  import { GetFeaturedKahoots, SearchKahoots } from '../../application/kahoot.service';
-  import { Kahoot } from 'src/domain/aggregates/kahoot.aggregate';
+  import { GetFeaturedKahoots, SearchKahoots } from '../../application/Services/kahoot.service';
+  import { Kahoot } from 'src/kahoot/domain/entities/kahootentity';
   import { KahootFinderParams } from 'src/kahoot/application/dtos/KahootFinderParams';
   
 
@@ -86,7 +86,6 @@ import {
 
     @Get('featured')
     async findFeatured(
-      // limit (opcional): number - Límite de resultados (default: 10) 
       @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
     ): Promise<KahootResponse[]> {
       try {
@@ -99,13 +98,11 @@ import {
       
         const kahoots: Kahoot[] = await this.getFeaturedKahoots.execute(limit);
       
-        // Mapear los Agregados Kahoot a DTOs de Respuesta si es necesario
-        // Aquí, asumimos que Kahoot es compatible con KahootResponse
         return kahoots as unknown as KahootResponse[]; 
       
       } catch (error) {
         console.error('Error al recuperar contenido destacado:', error);
-        // 500 Internal Server Error: Error al recuperar contenido destacado 
+
         throw new HttpException(
           'Error interno del servidor al procesar la búsqueda de destacados.', 
           HttpStatus.INTERNAL_SERVER_ERROR

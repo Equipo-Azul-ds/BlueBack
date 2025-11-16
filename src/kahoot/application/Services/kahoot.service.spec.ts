@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { KahootService } from './kahoot.service';
+import { KahootService } from './Services/kahoot.service';
 
 describe('KahootService', () => {
   let service: KahootService;

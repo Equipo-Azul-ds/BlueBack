@@ -1,5 +1,6 @@
 import { Kahoot } from 'src/kahoot/domain/entities/kahootentity'; 
 import { KahootFinderParams } from 'src/kahoot/application/dtos/KahootFinderParams';
+import { Theme } from '../entities/theme';
 
 
 interface FindResult {
@@ -14,4 +15,5 @@ export interface IKahootRepository {
 
   findFeatured(limit: number): Promise<Kahoot[]>;
   
+  findThemes(): Promise<Theme[]>;
 }

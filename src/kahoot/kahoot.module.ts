@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { KahootRepository } from './Infrastructure/typeORM/KahootRepository'
+import { KahootRepository } from './Infrastructure/repositories/KahootRepository'
 import { KahootController } from './Infrastructure/controller/kahoot.controller';
-import { KahootService } from './application/kahoot.service';
+import { KahootService } from './application/Services/kahoot.service';
 
 @Module({
   controllers: [KahootController],
